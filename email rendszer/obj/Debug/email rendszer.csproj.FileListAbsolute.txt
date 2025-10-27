@@ -1,0 +1,10 @@
+D:\Asd\email rendszer\bin\Debug\email rendszer.exe.config
+D:\Asd\email rendszer\bin\Debug\email rendszer.exe
+D:\Asd\email rendszer\bin\Debug\email rendszer.pdb
+D:\Asd\email rendszer\obj\Debug\email rendszer.csproj.AssemblyReference.cache
+D:\Asd\email rendszer\obj\Debug\email_rendszer.Form1.resources
+D:\Asd\email rendszer\obj\Debug\email_rendszer.Properties.Resources.resources
+D:\Asd\email rendszer\obj\Debug\email rendszer.csproj.GenerateResource.cache
+D:\Asd\email rendszer\obj\Debug\email rendszer.csproj.CoreCompileInputs.cache
+D:\Asd\email rendszer\obj\Debug\email rendszer.exe
+D:\Asd\email rendszer\obj\Debug\email rendszer.pdb
