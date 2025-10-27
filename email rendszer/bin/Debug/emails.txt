@@ -1,3 +1,18 @@
+Telekom:
 asd dsa : asd.dsa@telekom.hu
 asd dsa : asd.dsa0@telekom.hu
 asd dsa : asd.dsa00@telekom.hu
+
+Yahoo:
+Nagy Béla : nagy.bela@yahoo.com
+Nagy Béla : nagy.bela0@yahoo.com
+Nagy Béla : nagy.bela01@yahoo.com
+Nagy Béla : nagy.bela1@yahoo.com
+
+Google:
+
+Freemail:
+Nagy Béla : nagy.bela@freemail.hu
+
+Új címek:
+Király Tibor István : kiraly.tibor.istvan@gmail.com

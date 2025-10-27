@@ -8,3 +8,13 @@ D:\Asd\email rendszer\obj\Debug\email rendszer.csproj.GenerateResource.cache
 D:\Asd\email rendszer\obj\Debug\email rendszer.csproj.CoreCompileInputs.cache
 D:\Asd\email rendszer\obj\Debug\email rendszer.exe
 D:\Asd\email rendszer\obj\Debug\email rendszer.pdb
+D:\univ\beadandó\email-rendszer\email rendszer\bin\Debug\email rendszer.exe.config
+D:\univ\beadandó\email-rendszer\email rendszer\bin\Debug\email rendszer.exe
+D:\univ\beadandó\email-rendszer\email rendszer\bin\Debug\email rendszer.pdb
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email rendszer.csproj.AssemblyReference.cache
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email_rendszer.Form1.resources
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email_rendszer.Properties.Resources.resources
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email rendszer.csproj.GenerateResource.cache
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email rendszer.csproj.CoreCompileInputs.cache
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email rendszer.exe
+D:\univ\beadandó\email-rendszer\email rendszer\obj\Debug\email rendszer.pdb

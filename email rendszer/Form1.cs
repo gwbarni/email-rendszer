@@ -37,8 +37,20 @@ namespace email_rendszer
             if (File.Exists("emails.txt"))
             {
                 string[] osszes = File.ReadAllLines("emails.txt");
-                listBox1.Items.AddRange(osszes);
+                foreach (var item in domains)
+                {
+                    listBox1.Items.Add($"{item.Key}:");
+                    foreach (var item1 in osszes)
+                    {
+                        if (item1.Contains(item.Value))
+                        {
+                            listBox1.Items.Add(item1);
+                        }
+                    }
+                    listBox1.Items.Add("");
+                }
             }
+            listBox1.Items.Add("Új címek:");
 
             comboBox1.Items.AddRange(domains.Keys.ToArray());
 
@@ -86,8 +98,12 @@ namespace email_rendszer
             if (textBox3.Text=="")
             {
                 MessageBox.Show("Nincs létrehozott e-mail cím!");
+                return;
             }
             listBox1.Items.Add(new_email);
+            textBox3.Enabled = false;
+            button2.Enabled = false;
+            button3.Enabled = false;
         }
 
         private void button6_Click(object sender, EventArgs e)
