@@ -14,18 +14,22 @@ namespace email_rendszer
 
     public partial class Form1 : Form
     {
-        Dictionary<string, string> EmailDomains = new Dictionary<string, string>
+        private Dictionary<string, string> domains = new Dictionary<string, string>
         {
             { "Telekom", "telekom.hu" },
             { "Yahoo", "yahoo.com" },
             { "Google", "gmail.com" },
             { "Freemail", "freemail.hu" },
-        };
+    };
 
         public Form1()
         {
             InitializeComponent();
             this.Load += new EventHandler(Form1_Load);
+            textBox3.Enabled = false;
+            button2.Enabled = false;
+            button3.Enabled = false;
+
         }
 
         private void Form1_Load(object sender, EventArgs e)
@@ -36,29 +40,86 @@ namespace email_rendszer
                 listBox1.Items.AddRange(osszes);
             }
 
-            comboBox1.Items.AddRange(EmailDomains.Keys.ToArray());
+            comboBox1.Items.AddRange(domains.Keys.ToArray());
 
             if (comboBox1.Items.Count > 0)
             {
                 comboBox1.SelectedIndex = 0;
             }
+            comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+
+            textBox3.KeyDown += new KeyEventHandler(textbox3_KeyDown);
 
         }
         private void button1_Click(object sender, EventArgs e)
         {
             List<string> normalized_names = new List<string>();
+
             normalized_names.Add(Stringing.NormalizeWord(textBox1.Text));
+
             foreach (var item in textBox2.Text.Split(' '))
             {
                 normalized_names.Add(Stringing.NormalizeWord(item));
             }
-            string email = "";
-            foreach (var item in normalized_names)
+
+            string email = normalized_names[0];
+            for (int i = 1; i < normalized_names.Count; i++)
             {
-                email += $"{item}.";
+                email += $".{normalized_names[i]}";
             }
-            email += "gmail.com";
-            textBox3.Text = email;
+
+            domains.TryGetValue(comboBox1.Text.ToString(), out string domain);
+            email += $"@{domain}";
+            textBox3.Text = email; 
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            string new_email = $"{textBox1.Text} {textBox2.Text} : {textBox3.Text}";
+            if (listBox1.Items.Contains(new_email))
+            {
+                MessageBox.Show("Ilyen e-mail cím már létezik");
+                button2.Enabled = true;
+                button3.Enabled = true;
+                return;
+            }
+            if (textBox3.Text=="")
+            {
+                MessageBox.Show("Nincs létrehozott e-mail cím!");
+            }
+            listBox1.Items.Add(new_email);
+        }
+
+        private void button6_Click(object sender, EventArgs e)
+        {
+            if (listBox1.Items.Count>0)
+                File.WriteAllLines("emails.txt", listBox1.Items.Cast<string>().ToArray());
+            Application.Exit();
+        }
+
+        private void button2_Click(object sender, EventArgs e)
+        {
+            int i=0;
+            while (listBox1.Items.Cast<string>().Any(item => item.Contains(textBox3.Text)))
+            {
+                textBox3.Text = textBox3.Text.ToString().Insert(textBox3.Text.ToString().IndexOf('@'), i.ToString());
+                i++;
+            }
+        }
+
+        private void button3_Click(object sender, EventArgs e)
+        {
+            textBox3.Enabled = true;
+            
+        }
+        private void textbox3_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode==Keys.Enter)
+            {
+                textBox3.Enabled=false;
+                e.SuppressKeyPress = true;
+                e.Handled = true;
+            }
         }
     }
 }
