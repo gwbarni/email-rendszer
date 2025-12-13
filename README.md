@@ -5,7 +5,9 @@ Email cím generáló, oszályozó és tároló program C# nyelven
 A megadott név alapján automatikusan generál e-mail címet a megadott szolgáltatóhoz, emellett
 
 -Figyeli a redundanciát
+
 -Lehetőséget ad manuális változtatásra
+
 -Automatikusan is képes ismétlődő email cím esetén kijavítani a problémát
 
 ## Fejlesztői környezet
